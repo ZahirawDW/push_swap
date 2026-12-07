@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:38:08 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/07 15:25:09 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/07 16:54:24 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ int	ft_strcmp(const char *s1, const char *s2)
 		i++;
 	}
 	if (s1[i] == '\0' && s2[i] == '\0')
-		return (1);
+		return (0);
 	return (-1);
 }
 
@@ -44,21 +44,17 @@ char	is_it_flag(char *flag)
 			return ('n');
 		i++;
 	}
-	if (ft_strcmp(flag, "--simple") == 1)
+	if (ft_strcmp(flag, "--simple") == 0)
 		return ('s');
-	else if (ft_strcmp(flag, "--medium") == 1)
+	else if (ft_strcmp(flag, "--medium") == 0)
 		return ('m');
-	else if (ft_strcmp(flag, "--complex") == 1)
+	else if (ft_strcmp(flag, "--complex") == 0)
 		return ('c');
-	else if (ft_strcmp(flag, "--adaptive") == 1)
+	else if (ft_strcmp(flag, "--adaptive") == 0)
 		return ('a');
-	else if (ft_strcmp(flag, "--bench") == 1)
+	else if (ft_strcmp(flag, "--bench") == 0)
 		return ('b');
 	else
 		return ('e');
 }
 
-// int main()
-// {
-// 	printf("%c", is_it_flag("--sim"));
-// }
