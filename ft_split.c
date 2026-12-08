@@ -6,13 +6,13 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:48:21 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/07 16:55:44 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/08 16:34:51 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	words(char *s)
+int	words(char *s)
 {
 	int	i;
 	int	word;
@@ -28,7 +28,7 @@ static int	words(char *s)
 	return (word);
 }
 
-char	*eachstr(char *s)
+static char	*eachstr(char *s)
 {
 	int		i;
 	int		j;
@@ -52,7 +52,7 @@ char	*eachstr(char *s)
 	return (copy);
 }
 
-static char	**free_all(char **strings, int j)
+char	**free_all(char **strings, int j)
 {
 	while (j >= 0)
 	{
@@ -91,19 +91,3 @@ char	**ft_split(char *s)
 	return (strings);
 }
 
-int main()
-{
-	int i = 0;
-	int j = 0;
-	int s = 45;
-	char **p = ft_split(s);
-	if (!p) { printf("NULL\n"); return 1; }
-	while (p[j])
-	{
-		if (!p[j])
-			printf(NULL);
-		printf("%s", p[j]);
-		j++;
-	}
-	free(p);
-}
