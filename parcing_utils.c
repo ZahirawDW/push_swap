@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:38:08 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/08 16:57:17 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:44:19 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,10 @@ int	words_arg_count(char **argv, int i)
 	return (total);
 }
 
-int	alloc_stack(char **argv, int i, t_stack* a)
+int	alloc_stack(char **argv, int i, t_stack *a)
 {
 	int	len;
+
 	len = words_arg_count(argv, i);
 	if (len == -1)
 		return (-1);

@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:31:06 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/08 17:14:23 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/09 10:47:21 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,9 @@ int	print_error(void)
 int	split_atoi(char **argv, int i, t_stack *a)
 {
 	char	**arr;
-	int number;
-	int check;
-	int	*temp;
+	int		number;
+	int		check;
+	int		*temp;
 
 	number = 0;
 	arr = ft_split(argv[i]);
@@ -46,11 +46,11 @@ int	split_atoi(char **argv, int i, t_stack *a)
 
 int	main(int argc, char **argv)
 {
+	t_stack	a;
 	int		bench;
 	int		i;
 	char	flag;
-	t_stack	a;
-	int	check;
+	int		check;
 
 	flag = 'a';
 	bench = 0;
@@ -66,4 +66,3 @@ int	main(int argc, char **argv)
 		// Check duplicates, with the same handling on failure.
 		// Free a.data at the end.
 }
-
