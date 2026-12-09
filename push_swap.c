@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:31:06 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/09 10:47:21 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:07:28 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,30 +18,52 @@ int	print_error(void)
 	return (-1);
 }
 
+int	help_atoi(char **arr, t_stack *a, int *j)
+{
+	int	ind;
+	int	number;
+	int	check;
+
+	ind = 0;
+	number = 0;
+	while (arr[ind])
+	{
+		check = ft_atoi(arr[ind], &number);
+		if (check == -1)
+		{
+			free(a->data);
+			return (free_all(arr));
+		}
+		a->data[*j] = number;
+		a->size++;
+		ind++;
+		(*j)++;
+	}
+	return (0);
+}
+
 int	split_atoi(char **argv, int i, t_stack *a)
 {
 	char	**arr;
-	int		number;
-	int		check;
-	int		*temp;
+	int		nb;
+	int		j;
 
-	number = 0;
-	arr = ft_split(argv[i]);
-	if (!arr)
+	j = 0;
+	while (argv[i])
 	{
-		print_error();
-		return (-1);
+		arr = ft_split(argv[i]);
+		if (!arr)
+		{
+			free(a->data);
+			return (-1);
+		}
+		nb = help_atoi(arr, a, &j);
+		if (nb == -1)
+			return (-1);
+		free_all(arr);
+		i++;
 	}
-	int	j = 0;
-	while (arr[j])
-	{
-		check = ft_atoi(arr[j], &number);
-		if (check == -1)
-			return (free_all(a->data, j));
-		a->data[j] = number;
-		a->size++;
-		j++;
-	}
+	return (0);
 }
 
 int	main(int argc, char **argv)
@@ -62,7 +84,22 @@ int	main(int argc, char **argv)
 	check = alloc_stack(argv, i, &a);
 	if (check == -1)
 		return (print_error());
-		// Fill the stack. On -1, free a.data, print Error and stop.
-		// Check duplicates, with the same handling on failure.
-		// Free a.data at the end.
+	check = split_atoi(argv, i, &a);
+	if (check == -1)
+		return (print_error());
+	check = check_duplicate(&a);
+	if (check == -1)
+		return (print_error());
+
+	int j = 0;
+	while (j < a.size)
+	{
+		printf("%d\n", a.data[j]);
+		j++;
+	}
+	free(a.data);
+	printf("\nsize: %d", a.size);
 }
+	// 	// Check duplicates, with the same handling on failure.
+	// 	// Free a.data at the end.
+

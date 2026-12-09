@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:48:21 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/09 10:42:24 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:58:42 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ static char	*eachstr(char *s)
 	return (copy);
 }
 
-char	**free_all(char **strings, int j)
+char	**free_halfway(char **strings, int j)
 {
 	while (j >= 0)
 	{
@@ -61,6 +61,20 @@ char	**free_all(char **strings, int j)
 	}
 	free(strings);
 	return (NULL);
+}
+
+int	free_all(char **arr)
+{
+	int	i;
+
+	i = 0;
+	while (arr[i])
+	{
+		free(arr[i]);
+		i++;
+	}
+	free(arr);
+	return (-1);
 }
 
 char	**ft_split(char *s)
@@ -75,14 +89,14 @@ char	**ft_split(char *s)
 		return (NULL);
 	strings = malloc((words(s) + 1) * sizeof(char *));
 	if (strings == NULL || words(s) == 0)
-		return (free_all(strings, -1));
+		return (free_halfway(strings, -1));
 	while (s[i])
 	{
 		if (s[i] != ' ' && (i == 0 || s[i - 1] == ' '))
 		{
 			strings[j] = eachstr(&s[i]);
 			if (strings[j] == NULL)
-				return (free_all(strings, j));
+				return (free_halfway(strings, j));
 			j++;
 		}
 		i++;

@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/09 10:46:47 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:51:27 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,12 @@ char	is_it_flag(char *flag);
 int		ft_strcmp(const char *s1, const char *s2);
 int		check_flag(int argc, char **argv, int *bench, char *flag);
 char	**ft_split(char *s);
-char	**free_all(char **strings, int j);
+char	**free_halfway(char **strings, int j);
+int		free_all(char **arr);
 int		ft_atoi(char *nptr, int *number);
 int		words(char *s);
 int		words_arg_count(char **argv, int i);
 int		alloc_stack(char **argv, int i, t_stack *a);
+int		check_duplicate(t_stack *a);
+
 #endif
