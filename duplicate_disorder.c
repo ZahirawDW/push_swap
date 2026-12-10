@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:19:35 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/10 10:27:41 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:43:47 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,5 +57,7 @@ double	compute_disorder(t_stack a)
 		}
 		i++;
 	}
+	if (total_pairs == 0)
+		return (0);
 	return (mistakes / total_pairs);
 }
