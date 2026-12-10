@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:19:35 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/09 18:01:52 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:27:41 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,8 +39,8 @@ double	compute_disorder(t_stack a)
 {
 	double	mistakes;
 	double	total_pairs;
-	int	i;
-	int	j;
+	int		i;
+	int		j;
 
 	i = 0;
 	mistakes = 0;
