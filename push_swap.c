@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:31:06 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/13 10:01:30 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:32:24 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ int	main(int argc, char **argv)
 	int		check;
 
 	flag = 'a';
-	bench = 0;
+	bench = -1;
 	if (argc < 2)
 		return (0);
 	i = check_flag(argc, argv, &bench, &flag);

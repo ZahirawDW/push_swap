@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:38:08 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/13 10:01:37 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:32:15 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int	check_flag(int argc, char **argv, int *bench, char *flag)
 	if (argv[i] && i < argc && argv[i][0] == '-' && argv[i][1] == '-')
 	{
 		*bench = ft_strcmp(argv[i], "--bench");
-		if (*bench == 1)
+		if (*bench == 0)
 			i++;
 	}
 	if (argv[i] && i < argc && argv[i][0] == '-' && argv[i][1] == '-'
