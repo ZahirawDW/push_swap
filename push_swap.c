@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:31:06 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/10 16:01:01 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/13 10:01:30 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,15 +93,16 @@ int	main(int argc, char **argv)
 	free(a.data);
 	return (0);
 }
-	// double k  = compute_disorder(a);
-	// printf("disorder: %f\n", k);
-	// int j = 0;
-	// while (j < a.size)
-	// {
-	// 	printf("%d\n", a.data[j]);
-	// 	j++;
-	// }
-	// printf("\nsize: %d", a.size);
+// 	double k  = compute_disorder(a);
+// 	printf("disorder: %f\n", k);
+// 	int j = 0;
+// 	while (j < a.size)
+// 	{
+// 		printf("%d\n", a.data[j]);
+// 		j++;
+// 	}
+// 	printf("\nsize: %d", a.size);
+// 	free(a.data);
 // }
 	// 	// Check duplicates, with the same handling on failure.
 	// 	// Free a.data at the end.
