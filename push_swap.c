@@ -3,26 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 12:31:06 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/13 10:32:24 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:29:54 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	print_error(void)
+int print_error(void)
 {
 	write(2, "Error\n", 6);
 	return (-1);
 }
 
-int	help_atoi(char **arr, t_stack *a, int *j)
+int help_atoi(char **arr, t_stack *a, int *j)
 {
-	int	ind;
-	int	number;
-	int	check;
+	int ind;
+	int number;
+	int check;
 
 	ind = 0;
 	number = 0;
@@ -42,11 +42,11 @@ int	help_atoi(char **arr, t_stack *a, int *j)
 	return (0);
 }
 
-int	split_atoi(char **argv, int i, t_stack *a)
+int split_atoi(char **argv, int i, t_stack *a)
 {
-	char	**arr;
-	int		nb;
-	int		j;
+	char **arr;
+	int nb;
+	int j;
 
 	j = 0;
 	while (argv[i])
@@ -65,14 +65,15 @@ int	split_atoi(char **argv, int i, t_stack *a)
 	}
 	return (0);
 }
+
 #include <stdio.h>
-int	main(int argc, char **argv)
+int main(int argc, char **argv)
 {
-	t_stack	a;
-	int		bench;
-	int		i;
-	char	flag;
-	int		check;
+	t_stack a;
+	int bench;
+	int i;
+	char flag;
+	int check;
 
 	flag = 'a';
 	bench = -1;
@@ -87,6 +88,8 @@ int	main(int argc, char **argv)
 	check = split_atoi(argv, i, &a);
 	if (check == -1)
 		return (print_error());
+	if (a.size <= 1)
+		return (0);
 	check = check_duplicate(&a);
 	if (check == -1)
 		return (print_error());
@@ -103,6 +106,8 @@ int	main(int argc, char **argv)
 // 	}
 // 	printf("\nsize: %d", a.size);
 // 	free(a.data);
+// free(a.data);
+// printf("\nsize: %d", a.size);
 // }
-	// 	// Check duplicates, with the same handling on failure.
-	// 	// Free a.data at the end.
+// 	// Check duplicates, with the same handling on failure.
+// 	// Free a.data at the end.

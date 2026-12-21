@@ -6,7 +6,7 @@
 /*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:19:57 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/09 12:05:25 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/19 14:47:57 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,13 +62,4 @@ void	pb(t_stack *a, t_stack *b)
 	res = remove_top(a);
 	add_top(b, res);
 	write(1, "pb\n", 3);
-}
-
-int	init_stack(t_stack *s, int cap)
-{
-	s->data = malloc(sizeof(int) * cap);
-	if (!(s->data))
-		return (-1);
-	s->size = 0;
-	return (0);
 }

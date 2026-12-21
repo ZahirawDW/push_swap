@@ -3,50 +3,54 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/10 12:37:16 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:29:17 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-# define PUSH_SWAP_H
+#define PUSH_SWAP_H
 
-# include <stdlib.h>
-# include <unistd.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 typedef struct s_stack
 {
-	int	*data;
-	int	size;
-}	t_stack;
+	int *data;
+	int *rank;
+	int size;
+} t_stack;
 
-void	sa(t_stack *s);
-void	sb(t_stack *s);
-void	ss(t_stack *a, t_stack *b);
-void	pa(t_stack *a, t_stack *b);
-void	pb(t_stack *a, t_stack *b);
-void	ra(t_stack *s);
-void	rb(t_stack *s);
-void	rr(t_stack	*a, t_stack *b);
-void	rra(t_stack	*a);
-void	rrb(t_stack	*b);
-void	rrr(t_stack	*a, t_stack *b);
-int		init_stack(t_stack *s, int cap);
+void sa(t_stack *s);
+void sb(t_stack *s);
+void ss(t_stack *a, t_stack *b);
+void pa(t_stack *a, t_stack *b);
+void pb(t_stack *a, t_stack *b);
+void ra(t_stack *s);
+void rb(t_stack *s);
+void rr(t_stack *a, t_stack *b);
+void rra(t_stack *a);
+void rrb(t_stack *b);
+void rrr(t_stack *a, t_stack *b);
+void sort_simple(t_stack *a, t_stack *b);
+int sort_complix(t_stack *a, t_stack *b);
+int apply_rank(t_stack *s);
+int rank_radix(t_stack *s);
 
-int		print_error(void);
-char	is_it_flag(char *flag);
-int		ft_strcmp(const char *s1, const char *s2);
-int		check_flag(int argc, char **argv, int *bench, char *flag);
-char	**ft_split(char *s);
-char	**free_halfway(char **strings, int j);
-int		free_all(char **arr);
-int		ft_atoi(char *nptr, int *number);
-int		words(char *s);
-int		words_arg_count(char **argv, int i);
-int		alloc_stack(char **argv, int i, t_stack *a);
-int		check_duplicate(t_stack *a);
-double	compute_disorder(t_stack a);
+int print_error(void);
+char is_it_flag(char *flag);
+int ft_strcmp(const char *s1, const char *s2);
+int check_flag(int argc, char **argv, int *bench, char *flag);
+char **ft_split(char *s);
+char **free_halfway(char **strings, int j);
+int free_all(char **arr);
+int ft_atoi(char *nptr, int *number);
+int words(char *s);
+int words_arg_count(char **argv, int i);
+int alloc_stack(char **argv, int i, t_stack *a);
+int check_duplicate(t_stack *a);
+double compute_disorder(t_stack a);
 
 #endif

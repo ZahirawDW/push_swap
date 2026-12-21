@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algo.c                                             :+:      :+:    :+:   */
+/*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:56:21 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/10 11:26:37 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:10:34 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	find_min_index(t_stack *s)
+static int	find_min_index(t_stack *s)
 {
 	int	min_i;
 	int	i;
@@ -28,56 +28,57 @@ int	find_min_index(t_stack *s)
 	return (min_i);
 }
 
-double	get_disorder(t_stack *s)
+static void	bring_to_top(t_stack *s, int index)
 {
-	int	i;
-	int	j;
-	int inve;
+	int	count;
+
+	if (index == 0)
+		return ;
+	if (index <= (s->size / 2))
+	{
+		while (index > 0)
+		{
+			ra(s);
+			index--;
+		}
+	}
+	else
+	{
+		count = s->size - index;
+		while (count > 0)
+		{
+			rra(s);
+			count--;
+		}
+	}
+}
+
+static int is_sorted(t_stack *s)
+{
+	int i;
 
 	i = 0;
-	inve = 0;
 	while (i < s->size - 1)
 	{
-		j = i + 1;
-		while (j < s->size)
-		{
-			if (s->data[i] > s->data[j])
-				inve++;
-			j++;
-		}
+		if (s->data[i] > s->data[i + 1])
+			return (0);
 		i++;
 	}
-	return (inve / (s->size * (s->size - 1) / 2));
+	return (1);
 }
-int	init_stack(t_stack *s, int cap)
-{
-	s->data = malloc(sizeof(int) * cap);
-	if (!(s->data))
-		return (-1);
-	s->size = 0;
-	return (0);
-}
-#include <stdio.h>
 
-int main()
+void	sort_simple(t_stack *a, t_stack *b)
 {
-	t_stack a;
-	int i = 0;
-	
-	if (init_stack(&a, 4) == -1)
-		return (-1);
-	a.size = 4;
-	a.data[0] = 3;
-	a.data[1] = 1;
-	a.data[2] = 4;
-	a.data[3] = 2;
-	// while (i < a.size)
-	// {
-	// 	printf("%d",find_min_index(&a));
-	// 	i++;
-	// }
-	double d = get_disorder(&a);
-	// int k = ;
-	printf("%f", d);
-	free(a.data);
+	int	index;
+
+	if (is_sorted(a))
+		return ;
+	while (a->size > 0)
+	{
+		index = find_min_index(a);
+		bring_to_top(a, index);
+		pb(a, b);
+	}
+	while (b->size > 0)
+		pa(a, b);
 }
