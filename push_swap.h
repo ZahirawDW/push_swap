@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 18:16:59 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:25:20 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	rra(t_stack *a);
 void	rrb(t_stack *b);
 void	rrr(t_stack *a, t_stack *b);
 void	sort_simple(t_stack *a, t_stack *b);
-int		sort_complix(t_stack *a, t_stack *b);
+int		sort_complex(t_stack *a, t_stack *b);
 int		apply_rank(t_stack *s);
 int		rank(t_stack *s);
 int		is_sorted(t_stack *s);

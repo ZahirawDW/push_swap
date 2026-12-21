@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   sort_complix.c                                     :+:      :+:    :+:   */
+/*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:17 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 18:00:31 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:25:31 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	sort_complix(t_stack *a, t_stack *b)
 	j = 0;
 	if (is_sorted(a))
 		return (0);
-	if (!apply_rank(a))
+	if (apply_rank(a) == -1)
 		return (-1);
 	bits = max_bits(a);
 	while (j < bits)
