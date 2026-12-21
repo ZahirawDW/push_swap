@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 12:17:06 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:04:33 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,17 @@ typedef struct s_stack
 	int	*data;
 	int	*rank;
 	int	size;
+	int	sa;
+	int	sb;
+	int	ss;
+	int	pa;
+	int	pb;
+	int	ra;
+	int	rb;
+	int	rr;
+	int	rra;
+	int	rrb;
+	int	rrr;
 }	t_stack;
 
 void	sa(t_stack *s);

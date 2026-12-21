@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complix.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:17 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 12:12:40 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:05:26 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,6 +91,7 @@ int	apply_rank(t_stack *s)
 	return (0);
 }
 
+
 int	sort_complix(t_stack *a, t_stack *b)
 {
 	int	bits;
@@ -99,7 +100,7 @@ int	sort_complix(t_stack *a, t_stack *b)
 	j = 0;
 	if (is_sorted(a))
 		return (0);
-	if (apply_rank(a) == -1)
+	if (!apply_rank(a))
 		return (-1);
 	bits = max_bits(a);
 	while (j < bits)

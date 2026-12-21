@@ -6,7 +6,7 @@
 /*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:19:57 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/19 14:47:57 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 15:20:18 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ void	pa(t_stack *a, t_stack *b)
 	res = remove_top(b);
 	add_top(a, res);
 	write(1, "pa\n", 3);
+	a->pa++;
 }
 
 void	pb(t_stack *a, t_stack *b)
@@ -62,4 +63,5 @@ void	pb(t_stack *a, t_stack *b)
 	res = remove_top(a);
 	add_top(b, res);
 	write(1, "pb\n", 3);
+	b->pb++;
 }
