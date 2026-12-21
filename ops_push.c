@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ops_push.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:19:57 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 15:20:18 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:40:58 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,6 +52,7 @@ void	pa(t_stack *a, t_stack *b)
 	add_top(a, res);
 	write(1, "pa\n", 3);
 	a->pa++;
+	a->total++;
 }
 
 void	pb(t_stack *a, t_stack *b)
@@ -64,4 +65,5 @@ void	pb(t_stack *a, t_stack *b)
 	add_top(b, res);
 	write(1, "pb\n", 3);
 	b->pb++;
+	b->total++;
 }

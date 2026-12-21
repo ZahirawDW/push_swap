@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 17:31:15 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:16:59 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,7 @@ typedef struct s_stack
 	int	rra;
 	int	rrb;
 	int	rrr;
+	int	total;
 }	t_stack;
 
 void	sa(t_stack *s);
@@ -48,7 +49,7 @@ void	rrr(t_stack *a, t_stack *b);
 void	sort_simple(t_stack *a, t_stack *b);
 int		sort_complix(t_stack *a, t_stack *b);
 int		apply_rank(t_stack *s);
-int		rank_radix(t_stack *s);
+int		rank(t_stack *s);
 int		is_sorted(t_stack *s);
 
 int		print_error(void);
@@ -65,6 +66,7 @@ int		alloc_stack(char **argv, int i, t_stack *a);
 int		check_duplicate(t_stack *a);
 double	compute_disorder(t_stack a);
 int		sort_medium(t_stack	*a, t_stack *b);
-void	bench_display(double dis, char flag, t_stack a);
+void	bench_display(double dis, char flag, t_stack a, t_stack b);
+void	putnbr(int	n);
 
 #endif

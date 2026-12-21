@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ops_reverse.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 16:03:25 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:41:25 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ void	rrb(t_stack *b)
 	reverse_rotate(b);
 	write(1, "rrb\n", 4);
 	b->rrb++;
+	b->total++;
 }
 
 void	rra(t_stack	*a)
@@ -49,4 +50,5 @@ void	rrr(t_stack	*a, t_stack *b)
 	reverse_rotate(b);
 	write(1, "rrr\n", 4);
 	a->rrr++;
+	a->total++;
 }

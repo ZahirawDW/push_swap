@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:24 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 16:06:16 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:16:51 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,4 +69,13 @@ int	is_sorted(t_stack *s)
 		i++;
 	}
 	return (1);
+}
+
+void	putnbr(int	n)
+{
+	if (n >= 10)
+		putnbr(n / 10);
+	n %= 10;
+	n += '0';
+	write(2, &n, 1);
 }

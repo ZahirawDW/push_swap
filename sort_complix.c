@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complix.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:17 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 16:05:26 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:00:31 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,52 +45,6 @@ static void	radix_pass(t_stack *a, t_stack *b, int j)
 	while (b->size > 0)
 		pa(a, b);
 }
-
-int	rank_radix(t_stack *s)
-{
-	int	i;
-	int	j;
-	int	count;
-
-	s->rank = malloc(s->size * sizeof(int));
-	if (!s->rank)
-		return (-1);
-	i = 0;
-	while (i < s->size)
-	{
-		j = 0;
-		count = 0;
-		while (j < s->size)
-		{
-			if (i != j && s->data[i] > s->data[j])
-				count++;
-			j++;
-		}
-		s->rank[i] = count;
-		i++;
-	}
-	return (0);
-}
-
-int	apply_rank(t_stack *s)
-{
-	int	i;
-	int	r;
-
-	i = 0;
-	r = rank(s);
-	if (r == -1)
-		return (-1);
-	while (i < s->size)
-	{
-		s->data[i] = s->rank[i];
-		i++;
-	}
-	free(s->rank);
-	s->rank = NULL;
-	return (0);
-}
-
 
 int	sort_complix(t_stack *a, t_stack *b)
 {

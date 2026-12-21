@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ops_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:21:03 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 16:03:39 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:42:00 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ void	ra(t_stack *s)
 	rotate(s);
 	write(1, "ra\n", 3);
 	s->ra++;
+	s->total++;
 }
 
 void	rb(t_stack *s)
@@ -41,6 +42,7 @@ void	rb(t_stack *s)
 	rotate(s);
 	write(1, "rb\n", 3);
 	s->rb++;
+	s->total++;
 }
 
 void	rr(t_stack	*a, t_stack *b)
@@ -48,5 +50,4 @@ void	rr(t_stack	*a, t_stack *b)
 	rotate(a);
 	rotate(b);
 	write(1, "rr\n", 3);
-	a->rr++;
 }

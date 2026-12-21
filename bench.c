@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:41:04 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 15:57:39 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:18:35 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,41 +64,59 @@ void	print_flag(char flag, double dis)
 	char	*s;
 
 	if (dis < 0.2)
-		s = "O(n²)     \n";
+		s = "O(n²)     ";
 	else if (dis <= 0.2 && dis < 0.5)
-		s = "O(n√n)    \n";
+		s = "O(n√n)    ";
 	else
-		s = "O(n log n)\n";
+		s = "O(n log n)";
 	if (flag == 'a')
 	{
-		write(2, "Adaptive / ", 11);
+		write(2, "Adaptive / ", 10);
 		write(2, s, 11);
 	}
 	else if (flag == 's')
-		write(2, "Simple / O(n²)\n", 15);
+		write(2, "Simple / O(n²)", 14);
 	else if (flag == 'm')
-		write(2, "Medium / O(n√n)\n", 18);
+		write(2, "Medium / O(n√n)", 17);
 	else if (flag == 'c')
-		write(2, "Complex / O(n log n)\n", 21);
+		write(2, "Complex / O(n log n)", 20);
 }
 
-void	bench_display(double dis, char flag, t_stack a)
+void	bench_help(t_stack a, t_stack b)
 {
-	write(2, "disorder: ", 10);
+	write(2, "[bench]  ra:  ", 14);
+	putnbr(a.ra);
+	write(2, "  rb:  ", 7);
+	putnbr(b.rb);
+	write(2, "  rr:  ", 5);
+	putnbr(a.ra + b.rb);
+	write(2, "  rra:  ", 8);
+	putnbr(a.rra);
+	write(2, "  rrb:  ", 8);
+	putnbr(b.rrb);
+	write(2, "  rrr:  ", 8);
+	putnbr(b.rrb + a.rra);
+}
+
+void	bench_display(double dis, char flag, t_stack a, t_stack b)
+{
+	write(2, "[bench]  disorder: ", 19);
 	printf_double(dis);
-	write(2, "strategy: ", 10);
+	write(2, "[bench]  strategy: ", 19);
 	print_flag(flag, dis);
-	write(2, "total_ops: ", 11);
-	write(2, "sa:  ", 5);
-	write(2, "sb:  ", 5);
-	write(2, "ss:  ", 5);
-	write(2, "pa:  ", 5);
-	write(2, "pb:  ", 5);
+	write(2, "\n[bench]  total_ops: ", 21);
+	putnbr(a.total + b.total);
 	write(2, "\n", 1);
-	write(2, "ra:  ", 5);
-	write(2, "rb:  ", 5);
-	write(2, "rr:  ", 5);
-	write(2, "rra:  ", 6);
-	write(2, "rrb:  ", 6);
-	write(2, "rrr:  ", 6);
+	write(2, "[bench]  sa:  ", 14);
+	putnbr(a.sa);
+	write(2, "  sb:  ", 7);
+	putnbr(a.sb);
+	write(2, "  ss:  ", 7);
+	putnbr(b.ss);
+	write(2, "  pa:  ", 7);
+	putnbr(a.pa);
+	write(2, "  pb:  ", 7);
+	putnbr(b.pb);
+	write(2, "\n", 1);
+	bench_help(a, b);
 }

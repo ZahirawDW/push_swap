@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parcing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:38:08 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 16:04:47 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:03:21 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,18 @@ int	alloc_stack(char **argv, int i, t_stack *a)
 	if (a->data == NULL)
 		return (-1);
 	a->size = 0;
+	a->pa = 0;
+	a->pb = 0;
+	a->sa = 0;
+	a->sb = 0;
+	a->ss = 0;
+	a->ra = 0;
+	a->rb = 0;
+	a->rr = 0;
+	a->rra = 0;
+	a->rrb = 0;
+	a->rrr = 0;
+	a->total = 0;
 	return (0);
 }
 

@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 17:23:03 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:03:44 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,8 +100,7 @@ int	main(int argc, char **argv)
 	alloc_stack(argv, i, &b);
 	if (is_sorted(&a))
 		return (0);
-	// sort_medium(&a, &b);
-
+	sort_medium(&a, &b);
 	// int l = 0;
 	// while (l < a.size)
 	// {
@@ -117,8 +116,8 @@ int	main(int argc, char **argv)
 	// }
 	// free(a.data);
 	double k  = compute_disorder(a);
-	bench_display(k, flag, a);
-	// 	printf("disorder: %f\n", k);
+	bench_display(k, flag, a, b);
+		// printf("disorder: %f\n", k);
 }
 //
 // 	int j = 0;
