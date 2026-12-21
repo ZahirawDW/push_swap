@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ops_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:21:03 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/14 16:44:13 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:00:39 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static void	rotate(t_stack	*s)
 		s->data[i] = s->data[i + 1];
 		i++;
 	}
-	s->data[i] = tmp; 
+	s->data[i] = tmp;
 }
 
 void	ra(t_stack *s)

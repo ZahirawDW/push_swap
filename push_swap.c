@@ -3,12 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/07 12:31:06 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 10:29:54 by nouel-am         ###   ########.fr       */
+/*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
+/*   Updated: 2026/12/21 11:02:05 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
+
 
 #include "push_swap.h"
 
@@ -66,8 +68,8 @@ int split_atoi(char **argv, int i, t_stack *a)
 	return (0);
 }
 
-#include <stdio.h>
-int main(int argc, char **argv)
+
+int	main(int argc, char **argv)
 {
 	t_stack a;
 	int bench;
@@ -93,8 +95,24 @@ int main(int argc, char **argv)
 	check = check_duplicate(&a);
 	if (check == -1)
 		return (print_error());
+
+	t_stack b;
+	alloc_stack(argv, i, &b);
+	sort_medium(&a, &b);
+	int l = 0;
+	while (l < a.size)
+	{
+		printf("%d\n", a.data[l]);
+		l++;
+	}
+	printf("----------------\n");
+	l = 0;
+	while (l < b.size)
+	{
+		printf("%d\n", b.data[l]);
+		l++;
+	}
 	free(a.data);
-	return (0);
 }
 // 	double k  = compute_disorder(a);
 // 	printf("disorder: %f\n", k);
@@ -108,6 +126,5 @@ int main(int argc, char **argv)
 // 	free(a.data);
 // free(a.data);
 // printf("\nsize: %d", a.size);
-// }
 // 	// Check duplicates, with the same handling on failure.
 // 	// Free a.data at the end.
