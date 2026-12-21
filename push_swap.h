@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 16:04:33 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:31:15 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,5 +65,6 @@ int		alloc_stack(char **argv, int i, t_stack *a);
 int		check_duplicate(t_stack *a);
 double	compute_disorder(t_stack a);
 int		sort_medium(t_stack	*a, t_stack *b);
+void	bench_display(double dis, char flag, t_stack a);
 
 #endif

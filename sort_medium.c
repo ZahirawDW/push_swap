@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:09:14 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 12:31:37 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 13:53:01 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ int	numbers_in_chunk(t_stack a)
 	return (i);
 }
 
-void	sort_in_chunks(t_stack	*a, t_stack *b)
+int	sort_in_chunks(t_stack	*a, t_stack *b)
 {
 	int	sqr;
 	int	size;
@@ -49,6 +49,7 @@ void	sort_in_chunks(t_stack	*a, t_stack *b)
 		}
 		i++;
 	}
+	return (0);
 }
 
 int	find_big_ind(t_stack b)
@@ -70,7 +71,8 @@ int	sort_medium(t_stack	*a, t_stack *b)
 {
 	int	ind;
 
-	sort_in_chunks(a, b);
+	if (sort_in_chunks(a, b) == -1)
+		return (-1);
 	while (b->size != 0)
 	{
 		ind = find_big_ind(*b);
@@ -92,4 +94,5 @@ int	sort_medium(t_stack	*a, t_stack *b)
 		}
 		pa(a, b);
 	}
+	return (0);
 }
