@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:56:21 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 10:10:34 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:29:41 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,9 @@ static void	bring_to_top(t_stack *s, int index)
 	}
 }
 
-static int is_sorted(t_stack *s)
+static int	is_sorted(t_stack *s)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < s->size - 1)

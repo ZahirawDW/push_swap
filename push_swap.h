@@ -1,43 +1,44 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                                                     :::      ::::::::   */
+/*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 10:29:17 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:17:06 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
-#define PUSH_SWAP_H
+# define PUSH_SWAP_H
 
-#include <stdlib.h>
-#include <unistd.h>
+# include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_stack
 {
-	int *data;
-	int *rank;
-	int size;
-} t_stack;
+	int	*data;
+	int	*rank;
+	int	size;
+}	t_stack;
 
-void sa(t_stack *s);
-void sb(t_stack *s);
-void ss(t_stack *a, t_stack *b);
-void pa(t_stack *a, t_stack *b);
-void pb(t_stack *a, t_stack *b);
-void ra(t_stack *s);
-void rb(t_stack *s);
-void rr(t_stack *a, t_stack *b);
-void rra(t_stack *a);
-void rrb(t_stack *b);
-void rrr(t_stack *a, t_stack *b);
-void sort_simple(t_stack *a, t_stack *b);
-int sort_complix(t_stack *a, t_stack *b);
-int apply_rank(t_stack *s);
-int rank_radix(t_stack *s);
+void	sa(t_stack *s);
+void	sb(t_stack *s);
+void	ss(t_stack *a, t_stack *b);
+void	pa(t_stack *a, t_stack *b);
+void	pb(t_stack *a, t_stack *b);
+void	ra(t_stack *s);
+void	rb(t_stack *s);
+void	rr(t_stack *a, t_stack *b);
+void	rra(t_stack *a);
+void	rrb(t_stack *b);
+void	rrr(t_stack *a, t_stack *b);
+void	sort_simple(t_stack *a, t_stack *b);
+int		sort_complix(t_stack *a, t_stack *b);
+int		apply_rank(t_stack *s);
+int		rank_radix(t_stack *s);
+int		is_sorted(t_stack *s);
 
 int		print_error(void);
 char	is_it_flag(char *flag);
@@ -52,6 +53,6 @@ int		words_arg_count(char **argv, int i);
 int		alloc_stack(char **argv, int i, t_stack *a);
 int		check_duplicate(t_stack *a);
 double	compute_disorder(t_stack a);
-void	sort_medium(t_stack	*a, t_stack *b);
+int		sort_medium(t_stack	*a, t_stack *b);
 
 #endif

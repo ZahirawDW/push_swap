@@ -3,20 +3,20 @@
 /*                                                        :::      ::::::::   */
 /*   sort_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:24 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 10:24:15 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:36:37 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int rank(t_stack *s)
+int	rank(t_stack *s)
 {
-	int i;
-	int j;
-	int count;
+	int	i;
+	int	j;
+	int	count;
 
 	s->rank = malloc(s->size * sizeof(int));
 	if (!s->rank)
@@ -38,13 +38,13 @@ int rank(t_stack *s)
 	return (0);
 }
 
-int apply_rank(t_stack *s)
+int	apply_rank(t_stack *s)
 {
-	int i;
-	int r;
+	int	i;
+	int	r;
 
 	i = 0;
-	r = rank_radix(s);
+	r = rank(s);
 	if (r == -1)
 		return (-1);
 	while (i < s->size)
@@ -56,9 +56,10 @@ int apply_rank(t_stack *s)
 	s->rank = NULL;
 	return (0);
 }
-int is_sorted(t_stack *s)
+
+int	is_sorted(t_stack *s)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (i < s->size - 1)
