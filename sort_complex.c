@@ -6,7 +6,7 @@
 /*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:17 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 18:25:31 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/21 18:28:34 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ static void	radix_pass(t_stack *a, t_stack *b, int j)
 		pa(a, b);
 }
 
-int	sort_complix(t_stack *a, t_stack *b)
+int	sort_complex(t_stack *a, t_stack *b)
 {
 	int	bits;
 	int	j;
