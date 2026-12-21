@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 11:02:05 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/21 17:23:03 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,24 +98,29 @@ int	main(int argc, char **argv)
 
 	t_stack b;
 	alloc_stack(argv, i, &b);
-	sort_medium(&a, &b);
-	int l = 0;
-	while (l < a.size)
-	{
-		printf("%d\n", a.data[l]);
-		l++;
-	}
-	printf("----------------\n");
-	l = 0;
-	while (l < b.size)
-	{
-		printf("%d\n", b.data[l]);
-		l++;
-	}
-	free(a.data);
+	if (is_sorted(&a))
+		return (0);
+	// sort_medium(&a, &b);
+
+	// int l = 0;
+	// while (l < a.size)
+	// {
+	// 	printf("%d\n", a.data[l]);
+	// 	l++;
+	// }
+	// printf("----------------\n");
+	// l = 0;
+	// while (l < b.size)
+	// {
+	// 	printf("%d\n", b.data[l]);
+	// 	l++;
+	// }
+	// free(a.data);
+	double k  = compute_disorder(a);
+	bench_display(k, flag, a);
+	// 	printf("disorder: %f\n", k);
 }
-// 	double k  = compute_disorder(a);
-// 	printf("disorder: %f\n", k);
+//
 // 	int j = 0;
 // 	while (j < a.size)
 // 	{
