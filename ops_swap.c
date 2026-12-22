@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ops_swap.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:16:53 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 17:42:15 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:53:38 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,6 @@ void	ss(t_stack *a, t_stack *b)
 	swap(a);
 	swap(b);
 	write(1, "ss\n", 3);
+	a->ss++;
+	a->total++;
 }
