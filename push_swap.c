@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 11:37:00 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:50:30 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -125,19 +125,19 @@ int	main(int argc, char **argv)
 		bench_display(dis, flag, a, b);
 
 	// IT WILL BE REMOVED!!!
-	int l = 0;
-	while (l < a.size)
-	{
-		printf("%d\n", a.data[l]);
-		l++;
-	}
-	printf("----------------\n");
-	l = 0;
-	while (l < b.size)
-	{
-		printf("%d\n", b.data[l]);
-		l++;
-	}
+	// int l = 0;
+	// while (l < a.size)
+	// {
+	// 	printf("%d\n", a.data[l]);
+	// 	l++;
+	// }
+	// printf("----------------\n");
+	// l = 0;
+	// while (l < b.size)
+	// {
+	// 	printf("%d\n", b.data[l]);
+	// 	l++;
+	// }
 	// UNTIL HERE
 	free(a.data);
 	free(b.data);
