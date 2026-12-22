@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 17:33:59 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:16:52 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	split_atoi(char **argv, int i, t_stack *a)
 	{
 		arr = ft_split(argv[i]);
 		if (!arr)
-				return (-1);
+			return (-1);
 		nb = help_atoi(arr, a, &j);
 		if (nb == -1)
 			return (free_all(arr));
@@ -107,4 +107,3 @@ int	main(int argc, char **argv)
 		return (frees(&a, &b, print_error()));
 	return (disorder_and_bench(bench, flag, &a, &b));
 }
-
