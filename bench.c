@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:41:04 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 18:18:35 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:54:22 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,14 +88,15 @@ void	bench_help(t_stack a, t_stack b)
 	putnbr(a.ra);
 	write(2, "  rb:  ", 7);
 	putnbr(b.rb);
-	write(2, "  rr:  ", 5);
-	putnbr(a.ra + b.rb);
+	write(2, "  rr:  ", 7);
+	putnbr(a.rr);
 	write(2, "  rra:  ", 8);
 	putnbr(a.rra);
 	write(2, "  rrb:  ", 8);
 	putnbr(b.rrb);
 	write(2, "  rrr:  ", 8);
-	putnbr(b.rrb + a.rra);
+	putnbr(a.rrr);
+	write(2, "\n", 1);
 }
 
 void	bench_display(double dis, char flag, t_stack a, t_stack b)
@@ -112,7 +113,7 @@ void	bench_display(double dis, char flag, t_stack a, t_stack b)
 	write(2, "  sb:  ", 7);
 	putnbr(a.sb);
 	write(2, "  ss:  ", 7);
-	putnbr(b.ss);
+	putnbr(a.ss);
 	write(2, "  pa:  ", 7);
 	putnbr(a.pa);
 	write(2, "  pb:  ", 7);

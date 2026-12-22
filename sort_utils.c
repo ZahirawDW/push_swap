@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:24 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 18:25:45 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:38:55 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ int	rank(t_stack *s)
 int	apply_rank(t_stack *s)
 {
 	int	i;
-	int	r;
 
 	i = 0;
 	if (rank(s) == -1)
