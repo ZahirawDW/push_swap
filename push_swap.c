@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 12:19:39 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:32:53 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,5 @@ int	main(int argc, char **argv)
 		return (0);
 	if (check_duplicate(&a) == -1)
 		return (frees(&a, &b, print_error()));
-	if (is_sorted(&a))
-		return (0);
-	return (disorder_and_bench);
+	return (disorder_and_bench(bench, flag, &a, &b));
 }

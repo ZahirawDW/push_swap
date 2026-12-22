@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 12:08:47 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:31:38 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,4 +72,5 @@ int		sort_base_on_flag(char flag, int dis, t_stack *a, t_stack *b);
 int		disorder_and_bench(int bench, char flag, t_stack *a, t_stack *b);
 int		numbers_in_chunk(t_stack a);
 void	putnbr(int n);
+int		frees(t_stack *a, t_stack *b, int ret);
 #endif
