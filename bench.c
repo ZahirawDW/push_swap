@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:41:04 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 15:45:59 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:06:41 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,14 +66,14 @@ void	print_flag(char flag, double dis)
 
 	if (dis < 0.2)
 		s = "O(n²)    ";
-	else if (dis <= 0.2 && dis < 0.5)
-		s = "O(n√n)   ";
+	else if (dis >= 0.2 && dis < 0.5)
+		s = "O(n√n)  ";
 	else
-		s = "O(n log n) ";
+		s = "O(n log n)";
 	if (flag == 'a')
 	{
 		write(2, "Adaptive / ", 11);
-		write(2, s, 11);
+		write(2, s, 10);
 	}
 	else if (flag == 's')
 		write(2, "Simple / O(n²)", 15);
@@ -112,7 +112,7 @@ void	bench_display(double dis, char flag, t_stack a, t_stack b)
 	write(2, "[bench]  sa:  ", 14);
 	putnbr(a.sa);
 	write(2, "  sb:  ", 7);
-	putnbr(a.sb);
+	putnbr(b.sb);
 	write(2, "  ss:  ", 7);
 	putnbr(a.ss);
 	write(2, "  pa:  ", 7);

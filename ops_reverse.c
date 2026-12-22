@@ -6,13 +6,13 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:23:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 18:00:36 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:48:17 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-void	reverse_rotate(t_stack *s)
+static void	reverse_rotate(t_stack *s)
 {
 	int	tmp;
 	int	i;
@@ -37,7 +37,7 @@ void	rrb(t_stack *b)
 	b->total++;
 }
 
-void	rra(t_stack	*a)
+void	rra(t_stack *a)
 {
 	reverse_rotate(a);
 	write(1, "rra\n", 4);
@@ -45,7 +45,7 @@ void	rra(t_stack	*a)
 	a->total++;
 }
 
-void	rrr(t_stack	*a, t_stack *b)
+void	rrr(t_stack *a, t_stack *b)
 {
 	reverse_rotate(a);
 	reverse_rotate(b);

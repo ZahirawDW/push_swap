@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:56:21 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 18:33:01 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:12:29 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static int	find_min_index(t_stack *s)
+int	find_min_index(t_stack *s)
 {
 	int	min_i;
 	int	i;

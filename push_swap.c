@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 18:16:52 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:53:16 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,8 @@ int	main(int argc, char **argv)
 	i = check_flag(argc, argv, &bench, &flag);
 	if (i == -1 || argv[i] == NULL)
 		return (print_error());
+	a.data = NULL;
+	b.data = NULL;
 	if (alloc_stack(argv, i, &a) == -1 || alloc_stack(argv, i, &b) == -1)
 		return (frees(&a, &b, print_error()));
 	if (split_atoi(argv, i, &a) == -1)

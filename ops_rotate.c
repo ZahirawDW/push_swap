@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ops_rotate.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 17:21:03 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 10:53:50 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:47:42 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-static void	rotate(t_stack	*s)
+static void	rotate(t_stack *s)
 {
 	int	tmp;
 	int	i;
@@ -45,7 +45,7 @@ void	rb(t_stack *s)
 	s->total++;
 }
 
-void	rr(t_stack	*a, t_stack *b)
+void	rr(t_stack *a, t_stack *b)
 {
 	rotate(a);
 	rotate(b);

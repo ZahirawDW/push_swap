@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 11:11:31 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 18:21:37 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 19:06:00 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,24 +36,24 @@ int	adaptive_sort(double dis, t_stack *a, t_stack *b)
 	return (0);
 }
 
-int	sort_base_on_flag(char flag, int dis, t_stack *a, t_stack *b)
+int	sort_base_on_flag(char flag, double dis, t_stack *a, t_stack *b)
 {
 	if (flag == 'a')
 	{
 		if (adaptive_sort(dis, a, b) == -1)
-			return (frees(a, b, print_error()));
+			return (-1);
 	}
 	else if (flag == 's')
 		sort_simple(a, b);
 	else if (flag == 'm')
 	{
 		if (sort_medium(a, b) == -1)
-			return (frees(a, b, print_error()));
+			return (-1);
 	}
 	else if (flag == 'c')
 	{
 		if (sort_complex(a, b) == -1)
-			return (frees(a, b, print_error()));
+			return (-1);
 	}
 	return (0);
 }
@@ -87,10 +87,10 @@ void	five_sort_help(t_stack *a)
 {
 	int	ind;
 
-	ind = find_big_ind(*a);
-	if (ind > a->size -1)
+	ind = find_min_index(a);
+	if (ind > a->size / 2)
 	{
-		while (ind != a->size - 1)
+		while (ind < a->size - 1)
 		{
 			rra(a);
 			ind++;
@@ -98,7 +98,7 @@ void	five_sort_help(t_stack *a)
 	}
 	else
 	{
-		while (ind != 0)
+		while (ind > 0)
 		{
 			ra(a);
 			ind--;

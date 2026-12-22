@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:09:14 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 15:05:01 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:32:00 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	find_big_ind(t_stack b)
 	return (ind);
 }
 
-void	sort_meduim_help(int *ind, t_stack *b)
+void	sort_medium_help(int *ind, t_stack *b)
 {
 	while (*ind != 0)
 	{
@@ -70,7 +70,7 @@ void	sort_meduim_help(int *ind, t_stack *b)
 	}
 }
 
-int	sort_medium(t_stack	*a, t_stack *b)
+int	sort_medium(t_stack *a, t_stack *b)
 {
 	int	ind;
 
@@ -88,7 +88,7 @@ int	sort_medium(t_stack	*a, t_stack *b)
 			}
 		}
 		else if (ind <= b->size / 2)
-			sort_meduim_help (&ind, b);
+			sort_medium_help (&ind, b);
 		pa(a, b);
 	}
 	return (0);

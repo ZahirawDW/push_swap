@@ -10,7 +10,7 @@ SRCS = bench.c \
 		ops_reverse.c \
 		ops_swap.c \
 		ops_rotate.c \
-		parcing_utils.c \
+		parsing_utils.c \
 		push_swap.c \
 		sort_complex.c \
 		sort_medium.c \
