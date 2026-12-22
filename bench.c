@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   bench.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:41:04 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 10:58:25 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:38:26 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,13 +71,13 @@ void	print_flag(char flag, double dis)
 		s = "O(n log n)";
 	if (flag == 'a')
 	{
-		write(2, "Adaptive / ", 10);
+		write(2, "Adaptive / ", 11);
 		write(2, s, 11);
 	}
 	else if (flag == 's')
-		write(2, "Simple / O(n²)", 14);
+		write(2, "Simple / O(n²)", 15);
 	else if (flag == 'm')
-		write(2, "Medium / O(n√n)", 17);
+		write(2, "Medium / O(n√n)", 16);
 	else if (flag == 'c')
 		write(2, "Complex / O(n log n)", 20);
 }

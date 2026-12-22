@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 10:47:32 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 11:04:27 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:37:00 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,15 +67,22 @@ int split_atoi(char **argv, int i, t_stack *a)
 	}
 	return (0);
 }
-
+int	frees(t_stack *a, t_stack *b, int ret)
+{
+	free(a->data);
+	free(b->data);
+	return (ret);
+}
 
 int	main(int argc, char **argv)
 {
-	t_stack a;
-	int bench;
-	int i;
-	char flag;
-	int check;
+	t_stack	a;
+	t_stack	b;
+	int		bench;
+	int		i;
+	char	flag;
+	int		check;
+	double	dis;
 
 	flag = 'a';
 	bench = -1;
@@ -84,9 +91,8 @@ int	main(int argc, char **argv)
 	i = check_flag(argc, argv, &bench, &flag);
 	if (i == -1 || argv[i] == NULL)
 		return (print_error());
-	check = alloc_stack(argv, i, &a);
-	if (check == -1)
-		return (print_error());
+	if (alloc_stack(argv, i, &a)== -1 ||alloc_stack(argv, i, &b) == -1)
+		return (frees(&a, &b, print_error()));
 	check = split_atoi(argv, i, &a);
 	if (check == -1)
 		return (print_error());
@@ -95,40 +101,46 @@ int	main(int argc, char **argv)
 	check = check_duplicate(&a);
 	if (check == -1)
 		return (print_error());
-
-	t_stack b;
-	alloc_stack(argv, i, &b);
 	if (is_sorted(&a))
 		return (0);
-	double k  = compute_disorder(a);
-	// sort_medium(&a, &b);
-	// int l = 0;
-	// while (l < a.size)
-	// {
-	// 	printf("%d\n", a.data[l]);
-	// 	l++;
-	// }
-	// printf("----------------\n");
-	// l = 0;
-	// while (l < b.size)
-	// {
-	// 	printf("%d\n", b.data[l]);
-	// 	l++;
-	// }
-	// // // free(a.data);
+	dis = compute_disorder(a);
+	if (flag == 'a')
+	{
+		if (adaptive_sort(dis, &a, &b) == -1)
+			return(frees(&a, &b, print_error()));
+	}
+	else if (flag == 's')
+		sort_simple(&a, &b);
+	else if (flag == 'm')
+	{
+		if (sort_medium(&a, &b) == -1)
+			return (frees(&a, &b, print_error()));
+	}
+	else if (flag == 'c')
+	{
+		if (sort_complex(&a, &b) == -1)
+			return (frees(&a, &b, print_error()));
+	}
+	if (bench == 0)
+		bench_display(dis, flag, a, b);
+
+	// IT WILL BE REMOVED!!!
+	int l = 0;
+	while (l < a.size)
+	{
+		printf("%d\n", a.data[l]);
+		l++;
+	}
+	printf("----------------\n");
+	l = 0;
+	while (l < b.size)
+	{
+		printf("%d\n", b.data[l]);
+		l++;
+	}
+	// UNTIL HERE
+	free(a.data);
+	free(b.data);
 	// bench_display(k, flag, a, b);
 		// printf("disorder: %f\n", k);
 }
-//
-// 	int j = 0;
-// 	while (j < a.size)
-// 	{
-// 		printf("%d\n", a.data[j]);
-// 		j++;
-// 	}
-// 	printf("\nsize: %d", a.size);
-// 	free(a.data);
-// free(a.data);
-// printf("\nsize: %d", a.size);
-// 	// Check duplicates, with the same handling on failure.
-// 	// Free a.data at the end.
