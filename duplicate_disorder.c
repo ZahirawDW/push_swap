@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:19:35 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/21 10:58:42 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:07:45 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,4 +60,15 @@ double	compute_disorder(t_stack a)
 	if (total_pairs == 0)
 		return (0);
 	return (mistakes / total_pairs);
+}
+
+int	disorder_and_bench(int bench, char flag, t_stack *a, t_stack *b)
+{
+	double	dis;
+
+	dis = compute_disorder(*a);
+	if (bench == 0)
+		bench_display(dis, flag, *a, *b);
+	sort_base_on_flag(flag, dis, a, b);
+	return (frees(&a, &b, 0));
 }

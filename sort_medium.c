@@ -6,20 +6,16 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:09:14 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 10:57:28 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:12:43 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	numbers_in_chunk(t_stack a)
+void	sort_in_chunks_help(t_stack *a, t_stack *b, int *j)
 {
-	int	i;
-
-	i = 1;
-	while (i * i < a.size)
-		i++;
-	return (i);
+	pb(a, b);
+	j++;
 }
 
 int	sort_in_chunks(t_stack	*a, t_stack *b)
@@ -40,10 +36,7 @@ int	sort_in_chunks(t_stack	*a, t_stack *b)
 		while (j < sqr && a->size > 0)
 		{
 			if (a->data[0] / sqr == i)
-			{
-				pb(a, b);
-				j++;
-			}
+				sort_in_chunks_help(a, b, &j);
 			else
 				ra(a);
 		}
@@ -68,6 +61,15 @@ int	find_big_ind(t_stack b)
 	return (ind);
 }
 
+void	sort_meduim_help(int *ind, t_stack *b)
+{
+	while (ind != 0)
+	{
+		rb(b);
+		ind--;
+	}
+}
+
 int	sort_medium(t_stack	*a, t_stack *b)
 {
 	int	ind;
@@ -86,15 +88,8 @@ int	sort_medium(t_stack	*a, t_stack *b)
 			}
 		}
 		else if (ind <= b->size / 2)
-		{
-			while (ind != 0)
-			{
-				rb(b);
-				ind--;
-			}
-		}
+			sort_meduim_help (&ind, b);
 		pa(a, b);
 	}
 	return (0);
 }
-
