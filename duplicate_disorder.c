@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:19:35 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 14:44:33 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 14:48:55 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,10 +24,7 @@ int	check_duplicate(t_stack *a)
 		while (j < a->size)
 		{
 			if (a->data[i] == a->data[j])
-			{
-				free(a->data);
 				return (-1);
-			}
 			j++;
 		}
 		i++;
