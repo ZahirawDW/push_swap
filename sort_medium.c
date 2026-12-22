@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:09:14 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 12:12:43 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 15:05:01 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	sort_in_chunks_help(t_stack *a, t_stack *b, int *j)
 {
 	pb(a, b);
-	j++;
+	(*j)++;
 }
 
 int	sort_in_chunks(t_stack	*a, t_stack *b)
@@ -63,10 +63,10 @@ int	find_big_ind(t_stack b)
 
 void	sort_meduim_help(int *ind, t_stack *b)
 {
-	while (ind != 0)
+	while (*ind != 0)
 	{
 		rb(b);
-		ind--;
+		(*ind)--;
 	}
 }
 
