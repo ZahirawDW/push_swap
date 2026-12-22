@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:56:21 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 17:52:39 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:33:01 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,8 +55,6 @@ void	sort_simple(t_stack *a, t_stack *b)
 {
 	int	index;
 
-	if (is_sorted(a))
-		return ;
 	while (a->size > 0)
 	{
 		index = find_min_index(a);

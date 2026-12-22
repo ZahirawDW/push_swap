@@ -6,7 +6,7 @@
 /*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:17 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/21 18:28:34 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:47:59 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,8 +52,6 @@ int	sort_complex(t_stack *a, t_stack *b)
 	int	j;
 
 	j = 0;
-	if (is_sorted(a))
-		return (0);
 	if (apply_rank(a) == -1)
 		return (-1);
 	bits = max_bits(a);
