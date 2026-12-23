@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 13:41:04 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 19:06:41 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/23 11:21:56 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,15 +65,20 @@ void	print_flag(char flag, double dis)
 	char	*s;
 
 	if (dis < 0.2)
-		s = "O(n²)    ";
+		s = "O(n²)";
 	else if (dis >= 0.2 && dis < 0.5)
-		s = "O(n√n)  ";
+		s = "O(n√n)";
 	else
 		s = "O(n log n)";
 	if (flag == 'a')
 	{
 		write(2, "Adaptive / ", 11);
-		write(2, s, 10);
+		if (dis < 0.2)
+			write(2, s, 6);
+		else if (dis < 0.5)
+			write(2, s, 8);
+		else
+			write(2, s, 10);
 	}
 	else if (flag == 's')
 		write(2, "Simple / O(n²)", 15);
