@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:21:45 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 19:02:46 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:58:11 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,5 +77,6 @@ int		frees(t_stack *a, t_stack *b, int ret);
 int		find_big_ind(t_stack b);
 int		three_sort(t_stack *a);
 int		five_sort(t_stack *a, t_stack *b);
+void	two_sort(t_stack *a);
 
 #endif

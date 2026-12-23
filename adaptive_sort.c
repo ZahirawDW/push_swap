@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/22 11:11:31 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/22 19:06:00 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/23 17:40:25 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,12 @@
 
 int	adaptive_sort(double dis, t_stack *a, t_stack *b)
 {
-	if (a->size == 3)
-		return (three_sort(a));
+	if (a->size == 2)
+		two_sort(a);
+	else if (a->size == 3)
+		three_sort(a);
+	else if (a->size == 5)
+		five_sort(a, b);
 	else if (a->size == 5)
 		return (five_sort(a, b));
 	else if (dis < 0.2)
@@ -68,10 +72,7 @@ int	three_sort(t_stack *a)
 	{
 		ind = find_big_ind(*a);
 		if (ind == a->size - 1)
-		{
-			if (a->data[0] > a->data[1])
-				sa(a);
-		}
+			two_sort(a);
 		else if (ind == a->size / 2)
 			rra(a);
 		else if (ind == 0)

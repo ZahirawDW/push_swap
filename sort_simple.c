@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 17:56:21 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 19:12:29 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:58:00 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,4 +63,10 @@ void	sort_simple(t_stack *a, t_stack *b)
 	}
 	while (b->size > 0)
 		pa(a, b);
+}
+
+void	two_sort(t_stack *a)
+{
+	if (a->data[0] > a->data[1])
+		sa(a);
 }
