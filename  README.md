@@ -66,6 +66,8 @@ The smallest element of `a` is rotated to the top by the shortest direction and 
 
 Each of the `n` extractions needs at most about `n / 2` rotations, so the total is O(n²). It is easy to follow and works well for small inputs.
 
+**Why we chose it:** it is short, easy to verify and needs no extra preparation, which makes it a good baseline.
+
 ### Medium: chunk sort, O(n√n)
 
 Each value is first replaced by its rank, from `0` to `n - 1`. The ranks are split into chunks of size `⌈√n⌉`. The chunks are pushed to `b` from smallest to largest. Then the largest element of `b` is repeatedly rotated to the top and pushed back to `a`.
@@ -73,11 +75,15 @@ Each value is first replaced by its rank, from `0` to `n - 1`. The ranks are spl
 - Pushing: about √n passes of at most `n` operations each, so O(n√n).
 - Returning: the next largest element is always within about one chunk of the top, so each of the `n` elements costs O(√n).
 
+**Why we chose it:** chunks of size √n keep similar values together in `b`, which limits the rotations needed in both phases.
+
 ### Complex: binary radix sort, O(n log n)
 
 After ranking, the values are sorted bit by bit, starting with the lowest bit. For each bit, elements of `a` with a `0` are pushed to `b` and elements with a `1` are rotated. Then `b` is checked against the next bit: elements with a `1` are pushed back to `a`, and elements with a `0` stay in `b`. On the last bit, everything is pushed back.
 
 There are `⌈log₂ n⌉` passes of at most `2n` operations each, so O(n log n).
+
+**Why we chose it:** ranking turns any input into the values `0` to `n - 1`, so radix sort needs only `⌈log₂ n⌉` passes. Its operation count depends only on `n`, not on the initial order.
 
 ### Adaptive
 
@@ -96,6 +102,8 @@ The adaptive strategy also has fixed solutions for very small inputs:
 - **5 numbers:** push the two smallest to `b`, sort the remaining three, then push back.
 
 These shortcuts have a constant cost, so they stay within the complexity bound of each regime. Benchmark mode reports the class of the disorder regime.
+
+The thresholds of 0.2 and 0.5 follow the regimes required by the subject. With low disorder, the simple method is acceptable within the O(n²) bound. With medium disorder, we use chunk sort, and with high disorder, radix sort, which grows the slowest. The disorder selects the method. The simple sort is cheap on nearly sorted input, because the next minimum is often close to the top, but its cost rises as the disorder increases.
 
 ### Space complexity
 
