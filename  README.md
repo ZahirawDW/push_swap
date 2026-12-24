@@ -75,7 +75,7 @@ Each value is first replaced by its rank, from `0` to `n - 1`. The ranks are spl
 
 ### Complex: binary radix sort, O(n log n)
 
-After ranking, the values are sorted bit by bit, starting with the lowest bit. For each bit, elements with a `0` are pushed to `b`, elements with a `1` are rotated, then `b` is pushed back.
+After ranking, the values are sorted bit by bit, starting with the lowest bit. For each bit, elements of `a` with a `0` are pushed to `b` and elements with a `1` are rotated. Then `b` is checked against the next bit: elements with a `1` are pushed back to `a`, and elements with a `0` stay in `b`. On the last bit, everything is pushed back.
 
 There are `⌈log₂ n⌉` passes of at most `2n` operations each, so O(n log n).
 
