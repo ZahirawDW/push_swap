@@ -6,7 +6,7 @@
 /*   By: nouel-am <nouel-am@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 12:36:17 by nouel-am          #+#    #+#             */
-/*   Updated: 2026/12/22 18:47:59 by nouel-am         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:03:09 by nouel-am         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static int	max_bits(t_stack *s)
 	return (bits);
 }
 
-static void	radix_pass(t_stack *a, t_stack *b, int j)
+static void	radix_pass(t_stack *a, t_stack *b, int j, int bits)
 {
 	int	n;
 	int	i;
@@ -42,8 +42,15 @@ static void	radix_pass(t_stack *a, t_stack *b, int j)
 			ra(a);
 		i++;
 	}
-	while (b->size > 0)
-		pa(a, b);
+	n = b->size;
+	while (n > 0)
+	{
+		if (j + 1 == bits || ((b->data[0] >> (j + 1)) & 1) == 1)
+			pa(a, b);
+		else
+			rb(b);
+		n--;
+	}
 }
 
 int	sort_complex(t_stack *a, t_stack *b)
@@ -57,7 +64,7 @@ int	sort_complex(t_stack *a, t_stack *b)
 	bits = max_bits(a);
 	while (j < bits)
 	{
-		radix_pass(a, b, j);
+		radix_pass(a, b, j, bits);
 		j++;
 	}
 	return (0);
