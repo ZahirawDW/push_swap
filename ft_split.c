@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 15:48:21 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/23 15:52:54 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/24 14:25:32 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ char	**ft_split(char *s)
 	if (s == NULL || s[0] == '\0')
 		return (NULL);
 	strings = malloc((words(s) + 1) * sizeof(char *));
-	if (strings == NULL)
+	if (strings == NULL || words(s) == 0)
 		return (free_halfway(strings, -1));
 	while (s[i])
 	{

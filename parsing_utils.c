@@ -6,7 +6,7 @@
 /*   By: zel-mahj <zel-mahj@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 14:38:08 by zel-mahj          #+#    #+#             */
-/*   Updated: 2026/12/23 15:52:40 by zel-mahj         ###   ########.fr       */
+/*   Updated: 2026/12/24 14:27:10 by zel-mahj         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,16 @@
 
 int	words_arg_count(char **argv, int i)
 {
+	int	count;
 	int	total;
 
 	total = 0;
 	while (argv[i])
 	{
-		total += words(argv[i]);
+		count = words(argv[i]);
+		if (count == 0)
+			return (-1);
+		total += count;
 		i++;
 	}
 	return (total);
